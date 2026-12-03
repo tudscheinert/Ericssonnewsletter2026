@@ -21,9 +21,10 @@ async function unlockNewsletter() {
     );
     const reader = document.createElement('iframe');
     reader.title = 'Ericsson–ComNets Newsletter 2026';
-    reader.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox');
+    reader.setAttribute('sandbox', 'allow-same-origin allow-popups allow-popups-to-escape-sandbox');
     reader.setAttribute('referrerpolicy', 'no-referrer');
-    reader.srcdoc = new TextDecoder().decode(plaintext);
+    // Give the newsletter its own URL so section links stay inside the frame.
+    reader.src = URL.createObjectURL(new Blob([plaintext], { type: 'text/html;charset=utf-8' }));
     status.replaceWith(reader);
   } catch {
     status.textContent = 'Could not open the newsletter. Check that you have the full invitation link.';
