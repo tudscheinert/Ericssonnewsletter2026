@@ -10,7 +10,7 @@ async function unlockNewsletter() {
       character => character.charCodeAt(0)
     );
     const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
-    const response = await fetch('newsletter.bin', { credentials: 'omit', referrerPolicy: 'no-referrer' });
+    const response = await fetch('newsletter.bin?v=2', { credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!response.ok) throw new Error('Newsletter data could not be loaded');
 
     const encrypted = new Uint8Array(await response.arrayBuffer());
