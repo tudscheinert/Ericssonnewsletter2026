@@ -65,6 +65,14 @@ async function unlockNewsletter() {
     for (const tab of tabs) {
       tab.addEventListener('click', async () => {
         selectEdition(tabs, tab);
+        const url = new URL(location.href);
+        if (tab.id === 'collaboration-tab') {
+          url.searchParams.set('edition', 'collaboration');
+        } else {
+          url.searchParams.delete('edition');
+        }
+        history.replaceState(null, '', url);
+
         try {
           await loadEdition(tab, key);
         } catch {
