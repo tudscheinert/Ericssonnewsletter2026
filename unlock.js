@@ -53,9 +53,9 @@ async function unlockNewsletter() {
     const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
     const tabList = document.querySelector('[role="tablist"]');
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
-    const initial = new URLSearchParams(location.search).get('edition') === 'research'
-      ? document.getElementById('research-tab')
-      : document.getElementById('collaboration-tab');
+    const initial = new URLSearchParams(location.search).get('edition') === 'collaboration'
+      ? document.getElementById('collaboration-tab')
+      : document.getElementById('research-tab');
 
     selectEdition(tabs, initial);
     await loadEdition(initial, key);
